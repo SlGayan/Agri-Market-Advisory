@@ -1,0 +1,262 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  FARMER
+  BUYER
+  OFFICER
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum ListingStatus {
+  AVAILABLE
+  OUT_OF_STOCK
+  INACTIVE
+}
+
+enum AdvisoryStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum InquiryStatus {
+  PENDING
+  RESPONDED
+  CLOSED
+}
+
+model User {
+  id               Int        @id @default(autoincrement())
+  name             String
+  email            String     @unique
+  passwordHash     String
+  phone            String?
+  role             Role
+  status           UserStatus @default(ACTIVE)
+  resetToken       String?    @unique
+  resetTokenExpiry DateTime?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  farmerProfile   FarmerProfile?
+  buyerProfile    BuyerProfile?
+  officerProfile  AgriculturalOfficerProfile?
+  listings        CropListing[]
+  buyerInquiries  Inquiry[]      @relation("BuyerInquiries")
+  farmerInquiries Inquiry[]      @relation("FarmerInquiries")
+  advisories      CropAdvisory[]
+  announcements   Announcement[]
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  marketPrices    MarketPrice[]
+
+  @@index([role])
+  @@index([status])
+}
+
+model FarmerProfile {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  farmName  String?
+  district  String?
+  address   String?
+  bio       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BuyerProfile {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique
+  businessName String?
+  district     String?
+  address      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AgriculturalOfficerProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  designation String?
+  office      String?
+  district    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CropCategory {
+  id          Int            @id @default(autoincrement())
+  name        String         @unique
+  description String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  crops       Crop[]
+  advisories  CropAdvisory[]
+}
+
+model Crop {
+  id         Int           @id @default(autoincrement())
+  name       String        @unique
+  categoryId Int
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  category   CropCategory  @relation(fields: [categoryId], references: [id])
+  listings   CropListing[]
+  prices     MarketPrice[]
+
+  @@index([categoryId])
+}
+
+model CropListing {
+  id          Int           @id @default(autoincrement())
+  farmerId    Int
+  cropId      Int
+  title       String
+  description String?
+  pricePerKg  Float
+  quantityKg  Float
+  district    String
+  location    String?
+  imageUrl    String?
+  status      ListingStatus @default(AVAILABLE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  farmer      User          @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  crop        Crop          @relation(fields: [cropId], references: [id])
+  inquiries   Inquiry[]
+
+  @@index([farmerId])
+  @@index([cropId])
+  @@index([status])
+  @@index([district])
+}
+
+model Market {
+  id        Int           @id @default(autoincrement())
+  name      String        @unique
+  district  String
+  createdAt DateTime      @default(now())
+  prices    MarketPrice[]
+}
+
+model MarketPrice {
+  id           Int      @id @default(autoincrement())
+  cropId       Int
+  marketId     Int
+  pricePerKg   Float
+  unit         String   @default("kg")
+  source       String
+  recordedDate DateTime @db.Date
+  recordedById Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  crop         Crop     @relation(fields: [cropId], references: [id], onDelete: Cascade)
+  market       Market   @relation(fields: [marketId], references: [id], onDelete: Cascade)
+  recordedBy   User?    @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@unique([cropId, marketId, recordedDate])
+  @@index([recordedDate])
+  @@index([marketId])
+}
+
+model AdvisoryCategory {
+  id         Int            @id @default(autoincrement())
+  name       String         @unique
+  advisories CropAdvisory[]
+}
+
+model CropAdvisory {
+  id                 Int              @id @default(autoincrement())
+  title              String
+  summary            String
+  content            String
+  practices          String?
+  imageUrl           String?
+  status             AdvisoryStatus   @default(DRAFT)
+  publishedAt        DateTime?
+  authorId           Int?
+  advisoryCategoryId Int
+  cropCategoryId     Int?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  author             User?            @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  advisoryCategory   AdvisoryCategory @relation(fields: [advisoryCategoryId], references: [id])
+  cropCategory       CropCategory?    @relation(fields: [cropCategoryId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([advisoryCategoryId])
+}
+
+model Inquiry {
+  id         Int           @id @default(autoincrement())
+  listingId  Int
+  buyerId    Int
+  farmerId   Int
+  message    String
+  quantityKg Float?
+  reply      String?
+  status     InquiryStatus @default(PENDING)
+  repliedAt  DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  listing    CropListing   @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyer      User          @relation("BuyerInquiries", fields: [buyerId], references: [id], onDelete: Cascade)
+  farmer     User          @relation("FarmerInquiries", fields: [farmerId], references: [id], onDelete: Cascade)
+
+  @@index([buyerId])
+  @@index([farmerId])
+  @@index([status])
+}
+
+model Announcement {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  isActive  Boolean  @default(true)
+  authorId  Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+}

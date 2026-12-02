@@ -1,0 +1,1774 @@
+{
+  "info": {
+    "name": "Agricultural Market & Crop Advisory Portal",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run a request in \"Quick Login\" first. It saves the JWT in {{token}}."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Quick Login (sets {{token}})",
+      "item": [
+        {
+          "name": "Login as ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }",
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@agriportal.lk\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login as OFFICER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }",
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"officer@agriportal.lk\",\n  \"password\": \"Officer@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login as FARMER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }",
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer@agriportal.lk\",\n  \"password\": \"Farmer@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login as BUYER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.token) { pm.collectionVariables.set('token', json.data.token); }",
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"buyer@agriportal.lk\",\n  \"password\": \"Buyer@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register - Register a farmer or buyer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nimal Perera\",\n  \"email\": \"nimal@example.lk\",\n  \"password\": \"Farmer@123\",\n  \"phone\": \"0771234567\",\n  \"role\": \"FARMER\",\n  \"district\": \"Kandy\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Access: public. Expected status: 201"
+          }
+        },
+        {
+          "name": "POST /auth/login - Login and receive a JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer@agriportal.lk\",\n  \"password\": \"Farmer@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /auth/me - Current user profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /auth/forgot-password - Create a password reset token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"farmer@agriportal.lk\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /auth/reset-password - Reset password with token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<reset token>\",\n  \"password\": \"NewPass@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/reset-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET /users - List users (search, role, status, page, limit)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users?page=1&limit=10&role=FARMER",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                },
+                {
+                  "key": "role",
+                  "value": "FARMER",
+                  "disabled": false
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /users - Create an officer/admin/any account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Officer\",\n  \"email\": \"officer2@agriportal.lk\",\n  \"password\": \"Officer@123\",\n  \"role\": \"OFFICER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 201"
+          }
+        },
+        {
+          "name": "GET /users/{id} - Get a user (admin or self)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "PUT /users/{id} - Update profile (admin can also set status)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"phone\": \"0771234567\",\n  \"farmName\": \"Green Valley Farm\",\n  \"district\": \"Kandy\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /users/{id} - Delete a user",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/users/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crops (Marketplace)",
+      "item": [
+        {
+          "name": "GET /crops - Browse available listings (search, categoryId, district, minPrice, maxPrice, sort, page, limit)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crops?search=carrot&district=Nuwara Eliya&sort=price_asc&page=1&limit=12",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "carrot",
+                  "disabled": false
+                },
+                {
+                  "key": "district",
+                  "value": "Nuwara Eliya",
+                  "disabled": false
+                },
+                {
+                  "key": "sort",
+                  "value": "price_asc",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "12",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /crops/mine - Farmer's own listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crops/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops",
+                "mine"
+              ]
+            },
+            "description": "Access: FARMER. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /crops/{id} - Listing details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crops/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /crops - Create a listing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropId\": 1,\n  \"title\": \"Fresh Nuwara Eliya carrots\",\n  \"description\": \"Harvested this week\",\n  \"pricePerKg\": 210,\n  \"quantityKg\": 500,\n  \"district\": \"Nuwara Eliya\",\n  \"location\": \"Kandapola\",\n  \"status\": \"AVAILABLE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/crops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops"
+              ]
+            },
+            "description": "Access: FARMER. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /crops/{id} - Update a listing / change status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pricePerKg\": 220,\n  \"status\": \"OUT_OF_STOCK\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/crops/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: FARMER, ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /crops/{id} - Delete a listing",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crops/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crops",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: FARMER, ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalog",
+      "item": [
+        {
+          "name": "GET /categories - Crop categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /categories - Create crop category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Leafy Greens\",\n  \"description\": \"Gotukola, mukunuwenna, kangkung\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /categories/{id} - Update crop category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Leafy Greens\",\n  \"description\": \"Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /categories/{id} - Delete crop category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /crop-types - Crop master list",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crop-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crop-types"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /crop-types - Create crop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Radish\",\n  \"categoryId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/crop-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crop-types"
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /crop-types/{id} - Update crop",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Radish\",\n  \"categoryId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/crop-types/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crop-types",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /crop-types/{id} - Delete crop",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/crop-types/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "crop-types",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /advisory-categories - Advisory categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/advisory-categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisory-categories"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /markets - Market locations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/markets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "markets"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /markets - Create market",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anuradhapura\",\n  \"district\": \"Anuradhapura\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/markets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "markets"
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /markets/{id} - Update market",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anuradhapura\",\n  \"district\": \"Anuradhapura\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/markets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "markets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /markets/{id} - Delete market",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/markets/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "markets",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Market Prices",
+      "item": [
+        {
+          "name": "GET /market-prices - Price records (history). Filters: cropId, marketId, categoryId, search, from, to",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices?page=1&limit=10&cropId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": false
+                },
+                {
+                  "key": "cropId",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /market-prices/latest - Latest price per crop+market with change vs previous record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/latest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "marketId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "categoryId",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /market-prices/trend - Price history for charts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/trend?cropId=1&days=30",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                "trend"
+              ],
+              "query": [
+                {
+                  "key": "cropId",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "days",
+                  "value": "30",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /market-prices/compare - Compare one crop across markets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/compare?cropId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                "compare"
+              ],
+              "query": [
+                {
+                  "key": "cropId",
+                  "value": "1",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /market-prices/{id} - One price record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /market-prices - Add a price record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cropId\": 1,\n  \"marketId\": 1,\n  \"pricePerKg\": 235,\n  \"unit\": \"kg\",\n  \"source\": \"Officer field survey\",\n  \"recordedDate\": \"2026-12-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/market-prices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices"
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /market-prices/{id} - Update a price record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pricePerKg\": 240\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /market-prices/{id} - Delete a price record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/market-prices/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "market-prices",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Advisories",
+      "item": [
+        {
+          "name": "GET /advisories - Published advisories (search, advisoryCategoryId, cropCategoryId)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/advisories?search=fertilizer&page=1&limit=9",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "fertilizer",
+                  "disabled": false
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "9",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /advisories/manage - Officer's own advisories incl. drafts (admin: all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/advisories/manage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories",
+                "manage"
+              ]
+            },
+            "description": "Access: OFFICER, ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /advisories/{id} - Advisory details (drafts visible to author/admin)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/advisories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /advisories - Create advisory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Managing leaf curl in chilli\",\n  \"summary\": \"How to recognise and control leaf curl in chilli plants.\",\n  \"content\": \"Leaf curl is spread by whiteflies and thrips...\",\n  \"practices\": \"Remove infected plants\\nUse yellow sticky traps\",\n  \"advisoryCategoryId\": 6,\n  \"cropCategoryId\": 1,\n  \"status\": \"PUBLISHED\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/advisories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories"
+              ]
+            },
+            "description": "Access: OFFICER, ADMIN. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /advisories/{id} - Update advisory / publish",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PUBLISHED\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/advisories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: OFFICER, ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /advisories/{id} - Delete advisory",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/advisories/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "advisories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: OFFICER, ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weather",
+      "item": [
+        {
+          "name": "GET /weather/locations - Sri Lankan districts / agricultural areas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/weather/locations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "weather",
+                "locations"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /weather/current - Current weather (OpenWeatherMap). Use location or lat+lon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/weather/current?location=Kandy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "weather",
+                "current"
+              ],
+              "query": [
+                {
+                  "key": "location",
+                  "value": "Kandy",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /weather/forecast - 5-day forecast (OpenWeatherMap)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/weather/forecast?location=Kandy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "weather",
+                "forecast"
+              ],
+              "query": [
+                {
+                  "key": "location",
+                  "value": "Kandy",
+                  "disabled": false
+                }
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inquiries",
+      "item": [
+        {
+          "name": "GET /inquiries - My inquiries (buyer: sent, farmer: received, admin: all)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "inquiries"
+              ]
+            },
+            "description": "Access: BUYER, FARMER, ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /inquiries - Buyer sends an inquiry about a listing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listingId\": 1,\n  \"message\": \"Can you deliver 100kg to Colombo this Friday?\",\n  \"quantityKg\": 100\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/inquiries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "inquiries"
+              ]
+            },
+            "description": "Access: BUYER. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /inquiries/{id} - Farmer replies / changes status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reply\": \"Yes, delivery is possible.\",\n  \"status\": \"RESPONDED\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/inquiries/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "inquiries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: FARMER, ADMIN. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /inquiries/{id} - Buyer deletes own inquiry",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/inquiries/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "inquiries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: BUYER, ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "GET /announcements - Active announcements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/announcements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "announcements"
+              ]
+            },
+            "description": "Access: public. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /announcements/manage - All announcements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/announcements/manage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "announcements",
+                "manage"
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 200"
+          }
+        },
+        {
+          "name": "POST /announcements - Create announcement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Yala season advice\",\n  \"content\": \"Start land preparation before the first rains.\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/announcements",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "announcements"
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 201"
+          }
+        },
+        {
+          "name": "PUT /announcements/{id} - Update announcement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Yala season advice\",\n  \"content\": \"Updated text\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/announcements/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "announcements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 200"
+          }
+        },
+        {
+          "name": "DELETE /announcements/{id} - Delete announcement",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/announcements/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "announcements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: ADMIN, OFFICER. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "GET /notifications - My notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "PUT /notifications/read-all - Mark all as read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "read-all"
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "PUT /notifications/{id}/read - Mark one as read",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/:id/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                ":id",
+                "read"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET /dashboard - Role-specific dashboard data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard"
+              ]
+            },
+            "description": "Access: any. Expected status: 200"
+          }
+        },
+        {
+          "name": "GET /dashboard/reports - Admin reports and analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dashboard/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dashboard",
+                "reports"
+              ]
+            },
+            "description": "Access: ADMIN. Expected status: 200"
+          }
+        }
+      ]
+    }
+  ]
+}
